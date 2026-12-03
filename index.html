@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>梭哈 · 双人对决</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 开始界面 -->
+  <section id="setup" class="screen active">
+    <div class="setup-card">
+      <h1 class="logo">梭哈<span>SHOW HAND · 双人对决</span></h1>
+
+      <div class="field">
+        <label>对战模式</label>
+        <div class="segmented" id="mode-select">
+          <button type="button" data-mode="ai" class="active">人机对战</button>
+          <button type="button" data-mode="pvp">同屏双人</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="name0">玩家一</label>
+          <input id="name0" maxlength="8" value="赌神" />
+        </div>
+        <div class="field">
+          <label for="name1" id="name1-label">电脑</label>
+          <input id="name1" maxlength="8" value="赌圣" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="chips">起始筹码</label>
+          <select id="chips">
+            <option value="500">500</option>
+            <option value="1000" selected>1000</option>
+            <option value="2000">2000</option>
+            <option value="5000">5000</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ante">底注</label>
+          <select id="ante">
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn btn-gold btn-big">开始对决</button>
+      <button id="rules-btn" class="btn btn-link">游戏规则</button>
+    </div>
+  </section>
+
+  <!-- 牌桌 -->
+  <section id="table" class="screen">
+    <header class="topbar">
+      <button id="menu-btn" class="btn btn-ghost">退出</button>
+      <div class="hand-no" id="hand-no">第 1 局</div>
+      <div class="topbar-right">
+        <button id="log-btn" class="btn btn-ghost">记录</button>
+        <button id="rules-btn-2" class="btn btn-ghost">规则</button>
+      </div>
+    </header>
+
+    <div class="felt">
+      <div class="seat seat-top" id="seat-1"></div>
+
+      <div class="center">
+        <div class="pot">
+          <div class="pot-label">底池</div>
+          <div class="pot-amount" id="pot">0</div>
+        </div>
+        <div class="message" id="message"></div>
+      </div>
+
+      <div class="seat seat-bottom" id="seat-0"></div>
+    </div>
+
+    <footer class="action-bar" id="action-bar">
+      <div class="turn-label" id="turn-label"></div>
+      <div class="bet-control" id="bet-control">
+        <div class="quick">
+          <button type="button" data-quick="min">最小</button>
+          <button type="button" data-quick="half">半池</button>
+          <button type="button" data-quick="pot">满池</button>
+        </div>
+        <input type="range" id="bet-range" min="0" max="100" step="10" />
+        <div class="bet-value" id="bet-value">0</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-fold" data-action="fold">弃牌</button>
+        <button class="btn btn-plain" data-action="check">过牌</button>
+        <button class="btn btn-plain" data-action="call">跟注</button>
+        <button class="btn btn-blue" data-action="bet">下注</button>
+        <button class="btn btn-blue" data-action="raise">加注</button>
+        <button class="btn btn-red" data-action="showhand">梭哈</button>
+      </div>
+    </footer>
+
+    <aside class="log-panel" id="log-panel">
+      <div class="log-head">
+        <span>对局记录</span>
+        <button class="btn btn-ghost" id="log-close">×</button>
+      </div>
+      <ol id="log"></ol>
+    </aside>
+  </section>
+
+  <!-- 结算 -->
+  <div class="overlay" id="result">
+    <div class="dialog result-dialog">
+      <h2 id="result-title"></h2>
+      <p id="result-sub"></p>
+      <div class="result-hands" id="result-hands"></div>
+      <div class="dialog-actions">
+        <button class="btn btn-gold" id="next-btn">下一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规则 -->
+  <div class="overlay" id="rules">
+    <div class="dialog rules-dialog">
+      <h2>游戏规则</h2>
+      <ul>
+        <li>使用 28 张牌（8、9、10、J、Q、K、A，四种花色）。</li>
+        <li>每局双方先下底注，各发一张<b>底牌</b>（暗牌）和一张<b>明牌</b>。</li>
+        <li>之后每发一张明牌进行一轮下注，共四轮；明牌较大的一方先说话。</li>
+        <li>操作：<b>过牌</b>、<b>下注</b>、<b>跟注</b>、<b>加注</b>、<b>弃牌</b>，或直接<b>梭哈</b>押上全部（以双方较少的筹码为上限）。</li>
+        <li>有人梭哈并被跟注后，剩余的牌直接发完并比牌。</li>
+        <li>五张牌发完且下注结束后亮牌，牌大者赢得底池；一方筹码输光即整场结束。</li>
+      </ul>
+      <h3>牌型大小（由大到小）</h3>
+      <ol class="rank-list">
+        <li><b>同花顺</b>　同花色的顺子</li>
+        <li><b>四条</b>　四张同点数</li>
+        <li><b>同花</b>　五张同花色（短牌中比葫芦难成，故更大）</li>
+        <li><b>葫芦</b>　三条 + 一对</li>
+        <li><b>顺子</b>　五张连续点数，A-8-9-10-J 为最小顺子</li>
+        <li><b>三条</b>　三张同点数</li>
+        <li><b>两对</b></li>
+        <li><b>一对</b></li>
+        <li><b>散牌</b></li>
+      </ol>
+      <p class="muted">牌型与点数都相同时比较最大那张牌的花色：黑桃 &gt; 红桃 &gt; 梅花 &gt; 方块。</p>
+      <div class="dialog-actions">
+        <button class="btn btn-gold" id="rules-close">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
