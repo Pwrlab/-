@@ -1,0 +1,11 @@
+{
+  "name": "show-hand-duel",
+  "version": "1.0.0",
+  "description": "梭哈双人对决：浏览器里的港式五张梭哈，支持同屏双人与人机对战",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}
