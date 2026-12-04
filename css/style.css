@@ -181,15 +181,20 @@ button {
 /* ---------- 牌桌 ---------- */
 #table {
   flex-direction: column;
-  background: radial-gradient(ellipse at center, #13734a 0%, var(--felt) 40%, var(--felt-dark) 100%);
   position: relative;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255, 214, 140, 0.16), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 8px),
+    radial-gradient(ellipse at center, #3a1a12 0%, #1c0b07 60%, #0a0403 100%);
 }
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px;
-  background: rgba(0, 0, 0, 0.25);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15));
+  position: relative;
+  z-index: 5;
 }
 .topbar-right {
   display: flex;
@@ -201,71 +206,181 @@ button {
   letter-spacing: 2px;
 }
 
-.felt {
+.room {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 16px;
   min-height: 0;
-  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 6px 2vw 4px;
 }
-.felt::before {
-  content: "";
+
+.poker-table {
+  position: relative;
+  width: min(1180px, 100%);
+  border-radius: 200px / 50%;
+  padding: 22px;
+  /* 木质桌边 */
+  background:
+    repeating-linear-gradient(100deg, rgba(0, 0, 0, 0.08) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, #8a4a24 0%, #5c2a12 45%, #3d1a0a 100%);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.7),
+    0 0 0 2px #2a1006,
+    inset 0 2px 2px rgba(255, 220, 170, 0.35),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.5);
+}
+.rail {
   position: absolute;
-  inset: 18px 4%;
-  border: 2px solid rgba(232, 194, 106, 0.18);
-  border-radius: 200px;
+  inset: 8px;
+  border-radius: 190px / 50%;
+  border: 2px solid rgba(255, 210, 150, 0.18);
   pointer-events: none;
 }
 
-.seat {
+.felt {
+  position: relative;
+  height: 100%;
+  border-radius: 180px / 50%;
+  display: grid;
+  grid-template-rows: auto 1fr auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  padding: 16px 5%;
+  /* 绒布：中心打光 + 细微纹理 */
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.1), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, #17804f 0%, #0f6a40 45%, #0a4d2e 100%);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.6), inset 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+
+/* 台面印花 */
+.felt-print {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 18px;
-  transition: background 0.3s, box-shadow 0.3s;
-  position: relative;
+  justify-content: center;
+  pointer-events: none;
+}
+.print-ring {
+  position: absolute;
+  inset: 26px 7%;
+  border-radius: 150px / 50%;
+  border: 2px solid rgba(232, 194, 106, 0.22);
+  box-shadow: 0 0 0 6px rgba(232, 194, 106, 0.05);
+}
+.print-title {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-size: clamp(60px, 9vw, 120px);
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.16);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  letter-spacing: 12px;
+  line-height: 1;
+}
+.print-sub {
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: rgba(232, 194, 106, 0.28);
+  margin-top: 6px;
+}
+
+/* 发牌器 */
+.shoe {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   z-index: 1;
 }
-.seat-top {
-  flex-direction: column-reverse;
+.shoe-cards {
+  width: 54px;
+  height: 76px;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(45deg, rgba(232, 194, 106, 0.25) 0 3px, transparent 3px 8px),
+    #8f1b1b;
+  border: 2px solid rgba(232, 194, 106, 0.8);
+  box-shadow:
+    2px 2px 0 #fffdf7, 4px 4px 0 #d8d2c0, 6px 6px 0 #fffdf7, 8px 8px 0 #d8d2c0,
+    10px 10px 14px rgba(0, 0, 0, 0.5);
 }
-.seat.turn {
+.shoe-label {
+  font-size: 11px;
+  color: rgba(232, 194, 106, 0.5);
+  letter-spacing: 2px;
+}
+
+/* 座位 */
+.seat {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+}
+.seat .cards {
+  padding: 8px 12px;
+  border-radius: 14px;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.seat.turn .cards {
   background: rgba(232, 194, 106, 0.1);
   box-shadow: 0 0 0 2px rgba(232, 194, 106, 0.55), 0 0 30px rgba(232, 194, 106, 0.25);
 }
-.seat.winner {
+.seat.winner .cards {
   background: rgba(232, 194, 106, 0.18);
-  box-shadow: 0 0 0 2px var(--gold), 0 0 40px rgba(232, 194, 106, 0.5);
+  box-shadow: 0 0 0 2px var(--gold), 0 0 40px rgba(232, 194, 106, 0.55);
 }
 .seat.folded .cards {
   opacity: 0.4;
   filter: grayscale(0.7);
 }
-.seat-info {
+
+/* 玩家名牌 + 筹码盘 */
+.plate {
+  justify-self: end;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px 8px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(232, 194, 106, 0.25);
+  min-width: 170px;
+}
+.plate-head {
   display: flex;
   align-items: center;
   gap: 10px;
-  position: relative;
 }
 .avatar {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
   color: #3a2a05;
   border: 2px solid rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
 }
 .seat-name {
   font-weight: 700;
+  white-space: nowrap;
 }
 .seat-name em {
   font-style: normal;
@@ -280,6 +395,7 @@ button {
   display: flex;
   align-items: center;
   gap: 5px;
+  font-weight: 700;
 }
 .chip-icon {
   width: 12px;
@@ -287,74 +403,186 @@ button {
   border-radius: 50%;
   background: radial-gradient(circle, #fff 0 25%, var(--red) 26% 60%, #fff 61% 70%, var(--red) 71%);
   display: inline-block;
+  flex-shrink: 0;
 }
-.seat-bet,
+.chip-tray {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 56px;
+  padding: 4px 6px 6px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.15));
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.plate-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+}
+.hand-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+.peek {
+  font-size: 12px;
+  padding: 3px 8px;
+  user-select: none;
+  touch-action: none;
+}
 .seat-action {
+  position: absolute;
+  top: -12px;
+  right: -10px;
   font-size: 12px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(232, 194, 106, 0.4);
+  background: #2b2f36;
+  border: 1px solid rgba(232, 194, 106, 0.5);
   white-space: nowrap;
-}
-.seat-action {
-  background: rgba(255, 255, 255, 0.12);
   animation: pop 0.3s ease;
+  z-index: 3;
 }
 .seat-action.hot {
   background: var(--red);
   border-color: #ff8f86;
   font-weight: 700;
+  animation: pop 0.3s ease, pulse 0.9s ease-in-out infinite 0.3s;
 }
-.seat-foot {
+
+/* ---------- 筹码 ---------- */
+.chip-stack {
+  position: relative;
+  width: 34px;
+  height: calc(18px + (var(--n, 1) - 1) * 4px);
+  flex-shrink: 0;
+}
+.chip-stack[data-n="1"] { --n: 1; }
+.chip-stack[data-n="2"] { --n: 2; }
+.chip-stack[data-n="3"] { --n: 3; }
+.chip-stack[data-n="4"] { --n: 4; }
+.chip-stack[data-n="5"] { --n: 5; }
+.chip-stack[data-n="6"] { --n: 6; }
+.chip-stack[data-n="7"] { --n: 7; }
+.chip-stack[data-n="8"] { --n: 8; }
+.chip-stack[data-n="9"] { --n: 9; }
+.chip-stack[data-n="10"] { --n: 10; }
+.chip-stack.scatter {
+  transform: translate(var(--sx, 0), var(--sy, 0));
+}
+.chip {
+  --c: #c62828;
+  --edge: #7f1414;
+  position: absolute;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transform: scaleY(0.42);
+  transform-origin: 50% 100%;
+  background:
+    radial-gradient(circle, var(--c) 0 36%, rgba(255, 255, 255, 0.85) 37% 40%, var(--c) 41% 60%, transparent 61%),
+    repeating-conic-gradient(var(--c) 0 22.5deg, #f4f1ea 22.5deg 45deg);
+  box-shadow:
+    0 6px 0 var(--edge),
+    0 7px 0 rgba(255, 255, 255, 0.25),
+    0 9px 6px rgba(0, 0, 0, 0.55);
+}
+.chip.c1 { --c: #e9e6de; --edge: #a8a397; }
+.chip.c5 { --c: #e8e2d0; --edge: #9c9277; }
+.chip.c10 { --c: #c62828; --edge: #7a1010; }
+.chip.c50 { --c: #1f5fbf; --edge: #0f3672; }
+.chip.c100 { --c: #26262b; --edge: #0b0b0d; }
+.chip.c500 { --c: #7b2fa8; --edge: #461463; }
+.chip.c1000 { --c: #e3a310; --edge: #8f6203; }
+.flying-chip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  z-index: 40;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* 下注区 */
+.bet-zone {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 30px;
+  min-height: 46px;
+  position: relative;
+  z-index: 2;
 }
-.hand-desc {
-  font-size: 13px;
-  color: var(--muted);
+.bet-zone:not(:empty) {
+  animation: pop 0.25s ease;
 }
-.peek {
-  font-size: 12px;
-  user-select: none;
-  touch-action: none;
+.bet-zone.pending {
+  visibility: hidden;
+}
+.bet-chips {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.bet-amount {
+  font-weight: 800;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(232, 194, 106, 0.5);
+  font-size: 14px;
 }
 
-.center {
+/* 底池 */
+.pot-zone {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  z-index: 1;
+  gap: 4px;
+  position: relative;
+  z-index: 2;
 }
-.pot {
-  text-align: center;
-  padding: 10px 28px;
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(232, 194, 106, 0.35);
+.pot-pile {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  min-height: 56px;
+  min-width: 120px;
+  max-width: 240px;
+}
+.pot-pile.pending {
+  visibility: hidden;
 }
 .pot-label {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
-  letter-spacing: 4px;
+  letter-spacing: 2px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
 }
-.pot-amount {
-  font-size: 30px;
-  font-weight: 800;
+.pot-label b {
   color: var(--gold);
+  font-size: 20px;
+  display: inline-block;
+  margin-left: 4px;
 }
-.pot-amount.bump {
+.pot-label b.bump {
   animation: bump 0.4s ease;
 }
 .message {
-  min-height: 22px;
-  font-size: 14px;
+  min-height: 20px;
+  font-size: 13px;
   color: var(--text);
   text-align: center;
-  max-width: 90vw;
+  max-width: 60vw;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 /* ---------- 扑克牌 ---------- */
@@ -377,7 +605,10 @@ button {
   color: var(--red);
 }
 .card.deal {
-  animation: deal 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
+  animation: deal 0.45s cubic-bezier(0.25, 0.8, 0.35, 1) both;
+}
+.card.flip {
+  animation: flip 0.5s ease both;
 }
 .card .corner {
   position: absolute;
@@ -456,6 +687,7 @@ button {
 .action-bar {
   padding: 12px 16px 16px;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55));
+  min-height: 132px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -665,13 +897,32 @@ button {
 
 /* ---------- 动画 ---------- */
 @keyframes deal {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(-60px) rotate(-12deg) scale(0.7);
+    transform: translate(var(--dx, 0), var(--dy, -60px)) rotate(-25deg) scale(0.7);
   }
-  to {
+  15% {
+    opacity: 1;
+  }
+  100% {
     opacity: 1;
     transform: none;
+  }
+}
+@keyframes flip {
+  0% {
+    transform: rotateY(90deg) scale(1.08);
+  }
+  60% {
+    transform: rotateY(0) scale(1.08);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 16px 4px rgba(238, 75, 63, 0.7);
   }
 }
 @keyframes pop {
@@ -719,10 +970,85 @@ button {
     min-width: 70px;
     padding: 9px 12px;
   }
-  .pot-amount {
+  .pot-label b {
     font-size: 22px;
   }
   .quick {
     display: none;
+  }
+  .poker-table {
+    padding: 14px;
+  }
+  .felt {
+    padding: 6px 5%;
+  }
+  .plate {
+    min-width: 0;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .chip-tray {
+    min-height: 44px;
+  }
+  .avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+  .pot-pile {
+    min-height: 44px;
+  }
+  .bet-zone {
+    min-height: 36px;
+  }
+  .shoe {
+    right: 3%;
+    transform: translateY(-50%) rotate(-8deg) scale(0.75);
+  }
+}
+@media (max-width: 760px) {
+  .seat {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 8px;
+  }
+  .seat-spacer,
+  .shoe-label {
+    display: none;
+  }
+  .print-sub {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .seat {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 4px;
+  }
+  .seat-bottom .plate {
+    order: 2;
+  }
+  .plate {
+    justify-self: center;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: 10px;
+  }
+  .plate-foot {
+    grid-column: 1 / -1;
+  }
+  .chip-tray {
+    min-height: 40px;
+  }
+  .seat .cards {
+    padding: 4px 6px;
+  }
+  .felt {
+    padding: 10px 6%;
+  }
+  .topbar .btn {
+    padding: 6px 8px;
   }
 }

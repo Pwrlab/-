@@ -98,6 +98,7 @@
         this.pot += ante;
       }
       this.addLog('双方各下底注 ' + ante);
+      this.emit({ type: 'ante', amount: ante });
 
       for (const p of this.players) p.hole = this.deck.pop();
       for (const p of this.players) p.up.push(this.deck.pop());
@@ -240,6 +241,9 @@
     }
 
     endBettingRound() {
+      const collected = this.players.map((p) => p.bet);
+      for (const p of this.players) p.bet = 0;
+      this.emit({ type: 'collect', amounts: collected });
       if (this.street >= 5) {
         this.showdown();
         return;

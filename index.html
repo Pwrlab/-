@@ -62,23 +62,40 @@
       <button id="menu-btn" class="btn btn-ghost">退出</button>
       <div class="hand-no" id="hand-no">第 1 局</div>
       <div class="topbar-right">
+        <button id="sound-btn" class="btn btn-ghost" title="音效开关">🔊</button>
         <button id="log-btn" class="btn btn-ghost">记录</button>
         <button id="rules-btn-2" class="btn btn-ghost">规则</button>
       </div>
     </header>
 
-    <div class="felt">
-      <div class="seat seat-top" id="seat-1"></div>
+    <div class="room">
+      <div class="poker-table">
+        <div class="rail"></div>
+        <div class="felt">
+          <div class="felt-print">
+            <div class="print-ring"></div>
+            <div class="print-title">梭　哈</div>
+            <div class="print-sub">SHOW HAND · 赌王之夜</div>
+          </div>
 
-      <div class="center">
-        <div class="pot">
-          <div class="pot-label">底池</div>
-          <div class="pot-amount" id="pot">0</div>
+          <div class="shoe" id="shoe" aria-hidden="true">
+            <div class="shoe-cards"></div>
+            <div class="shoe-label">发牌器</div>
+          </div>
+
+          <div class="seat seat-top" id="seat-1"></div>
+          <div class="bet-zone" id="bet-1"></div>
+
+          <div class="pot-zone">
+            <div class="pot-pile" id="pot-pile"></div>
+            <div class="pot-label">底池 <b id="pot">0</b></div>
+            <div class="message" id="message"></div>
+          </div>
+
+          <div class="bet-zone" id="bet-0"></div>
+          <div class="seat seat-bottom" id="seat-0"></div>
         </div>
-        <div class="message" id="message"></div>
       </div>
-
-      <div class="seat seat-bottom" id="seat-0"></div>
     </div>
 
     <footer class="action-bar" id="action-bar">
@@ -154,6 +171,7 @@
     </div>
   </div>
 
+  <script src="js/sound.js"></script>
   <script src="js/cards.js"></script>
   <script src="js/game.js"></script>
   <script src="js/ai.js"></script>

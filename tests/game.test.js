@@ -85,6 +85,16 @@ test('完整一局：过牌到比牌，筹码守恒', () => {
   assert.equal(game.players[game.result.winner].chips, 510);
 });
 
+test('事件顺序：底注 → 发牌 → 下注 → 收筹码 → 发牌', () => {
+  const game = new ShowHandGame({ rng: seededRng(13) });
+  const events = [];
+  game.onChange((e) => events.push(e.type));
+  game.startHand();
+  game.act('bet', 20);
+  game.act('call');
+  assert.deepEqual(events, ['ante', 'deal', 'round', 'action', 'turn', 'action', 'collect', 'deal', 'round']);
+});
+
 test('明牌大的一方先说话', () => {
   for (let seed = 1; seed < 30; seed++) {
     const game = new ShowHandGame({ rng: seededRng(seed) });
