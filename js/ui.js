@@ -53,7 +53,9 @@
     for (const g of breakdown(amount)) counts[g.cls] = g.count;
     const total = () => Object.values(counts).reduce((a, b) => a + b, 0);
     while (total() < target) {
-      const big = DENOMS.find((d) => counts[d.cls] > 1 && BREAK_INTO[d.cls]);
+      const big =
+        DENOMS.find((d) => counts[d.cls] > 1 && BREAK_INTO[d.cls]) ||
+        DENOMS.find((d) => counts[d.cls] > 0 && BREAK_INTO[d.cls]);
       if (!big) break;
       const [lower, k] = BREAK_INTO[big.cls];
       if (total() - 1 + k > target) break;
