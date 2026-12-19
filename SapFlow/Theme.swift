@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#endif
 
 enum Palette {
     static let ink = Color(red: 0.13, green: 0.17, blue: 0.15)
@@ -49,7 +51,9 @@ struct FieldRow: View {
                     .foregroundStyle(.secondary)
             }
             TextField(hint ?? title, text: $text)
+                #if os(iOS)
                 .keyboardType(.decimalPad)
+                #endif
                 .textFieldStyle(.roundedBorder)
                 .font(.body.monospacedDigit())
         }
@@ -126,12 +130,15 @@ struct SuccessBanner: View {
 
 enum Keyboard {
     static func dismiss() {
+        #if canImport(UIKit)
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        #endif
     }
 }
 
 struct KeyboardDoneToolbar: ViewModifier {
     func body(content: Content) -> some View {
+        #if os(iOS)
         content
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
@@ -140,11 +147,24 @@ struct KeyboardDoneToolbar: ViewModifier {
                     Button("完成") { Keyboard.dismiss() }
                 }
             }
+        #else
+        content
+        #endif
     }
 }
 
 extension View {
     func keyboardDoneToolbar() -> some View {
         modifier(KeyboardDoneToolbar())
+    }
+}
+
+extension ToolbarItemPlacement {
+    static var sapTrailing: ToolbarItemPlacement {
+        #if os(iOS)
+        .topBarTrailing
+        #else
+        .primaryAction
+        #endif
     }
 }
