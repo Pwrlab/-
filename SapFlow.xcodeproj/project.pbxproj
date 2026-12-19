@@ -1,0 +1,492 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		085D73858F50EAF383384586 /* CanopyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38EA3AF146DAC94935F31791 /* CanopyView.swift */; };
+		0B74680A589C26E8C6FC277A /* SapFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD368DEDC18DC7435BAFE93 /* SapFlowApp.swift */; };
+		22D4F8EFE58ECA63E6F805A7 /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C3532614AD63B5E0E7E93B /* HistoryStore.swift */; };
+		27134132EF56CEC5EC6EB44F /* SapFlowHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0374281C1E4A43F87FECC04 /* SapFlowHomeView.swift */; };
+		2D2967FFBE635B7317C87440 /* Meteorology.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67D40C4E5D0B534571DAD9CA /* Meteorology.swift */; };
+		35CD5CBE52BE50B4D8D8F292 /* IntegratedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B145D1C9D7FD0489DC319785 /* IntegratedView.swift */; };
+		476B92672C88CE353EAFF869 /* EngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E37CF26BB06F7CE6F17229C /* EngineTests.swift */; };
+		813757056366B8A2942AB91B /* MeteorologyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB7B6C789A0C52D8FC972CFB /* MeteorologyView.swift */; };
+		A0435681A9B2D1CA8CAEB2FC /* CalcError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD8B973FC047320916268FF /* CalcError.swift */; };
+		A972FEFA686567C7CE0D0505 /* HandbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640544592BFD38250D9E34DA /* HandbookView.swift */; };
+		CDE61BC3723D9425BD15A023 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A098589F4EEEEB6F1390E9A /* Theme.swift */; };
+		D6D9AC2C336110131B3A2003 /* SapFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F31E82384B88E4635CA3FB /* SapFlow.swift */; };
+		D7F7267A0F69BD812428B68F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1623BB019C8DB2D27C4C1D65 /* Assets.xcassets */; };
+		F457FCE6D1723EFDDDDA12E2 /* Canopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4592FB84335B934C43614E /* Canopy.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3903D7535D85612C0545608D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73BAE56DA59F80B93B15578A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ABCB2BA6A9AC2013E3D6B950;
+			remoteInfo = SapFlow;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1623BB019C8DB2D27C4C1D65 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		20F602EE78361A8B147CC2D2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		38EA3AF146DAC94935F31791 /* CanopyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanopyView.swift; sourceTree = "<group>"; };
+		4B80FFA6FDBC1ECECB98F16B /* SapFlow.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SapFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		640544592BFD38250D9E34DA /* HandbookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandbookView.swift; sourceTree = "<group>"; };
+		67D40C4E5D0B534571DAD9CA /* Meteorology.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meteorology.swift; sourceTree = "<group>"; };
+		7B4592FB84335B934C43614E /* Canopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Canopy.swift; sourceTree = "<group>"; };
+		7F36E56D974DD9B51E3C2195 /* SapFlowTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SapFlowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8AD368DEDC18DC7435BAFE93 /* SapFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SapFlowApp.swift; sourceTree = "<group>"; };
+		8BD8B973FC047320916268FF /* CalcError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalcError.swift; sourceTree = "<group>"; };
+		8E37CF26BB06F7CE6F17229C /* EngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineTests.swift; sourceTree = "<group>"; };
+		9A098589F4EEEEB6F1390E9A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B145D1C9D7FD0489DC319785 /* IntegratedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegratedView.swift; sourceTree = "<group>"; };
+		C5F31E82384B88E4635CA3FB /* SapFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SapFlow.swift; sourceTree = "<group>"; };
+		D0374281C1E4A43F87FECC04 /* SapFlowHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SapFlowHomeView.swift; sourceTree = "<group>"; };
+		D1C3532614AD63B5E0E7E93B /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		DB7B6C789A0C52D8FC972CFB /* MeteorologyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeteorologyView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		09FF1664429F7F03B1D3E67D = {
+			isa = PBXGroup;
+			children = (
+				8EAF7446CB01569D7B469487 /* SapFlow */,
+				1B51091EDC88D5CB4D7D5804 /* SapFlowTests */,
+				F38523605A7E6545636E7A8A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1B51091EDC88D5CB4D7D5804 /* SapFlowTests */ = {
+			isa = PBXGroup;
+			children = (
+				8E37CF26BB06F7CE6F17229C /* EngineTests.swift */,
+			);
+			path = SapFlowTests;
+			sourceTree = "<group>";
+		};
+		221DE4617A8ADBD4DC6E3540 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				38EA3AF146DAC94935F31791 /* CanopyView.swift */,
+				640544592BFD38250D9E34DA /* HandbookView.swift */,
+				B145D1C9D7FD0489DC319785 /* IntegratedView.swift */,
+				DB7B6C789A0C52D8FC972CFB /* MeteorologyView.swift */,
+				D0374281C1E4A43F87FECC04 /* SapFlowHomeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8EAF7446CB01569D7B469487 /* SapFlow */ = {
+			isa = PBXGroup;
+			children = (
+				1623BB019C8DB2D27C4C1D65 /* Assets.xcassets */,
+				20F602EE78361A8B147CC2D2 /* Info.plist */,
+				8AD368DEDC18DC7435BAFE93 /* SapFlowApp.swift */,
+				9A098589F4EEEEB6F1390E9A /* Theme.swift */,
+				931EA176AB5FBC0C84065884 /* Engine */,
+				DF01DFFF8D08AB55E7E7F11E /* Models */,
+				221DE4617A8ADBD4DC6E3540 /* Views */,
+			);
+			path = SapFlow;
+			sourceTree = "<group>";
+		};
+		931EA176AB5FBC0C84065884 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				8BD8B973FC047320916268FF /* CalcError.swift */,
+				7B4592FB84335B934C43614E /* Canopy.swift */,
+				67D40C4E5D0B534571DAD9CA /* Meteorology.swift */,
+				C5F31E82384B88E4635CA3FB /* SapFlow.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		DF01DFFF8D08AB55E7E7F11E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D1C3532614AD63B5E0E7E93B /* HistoryStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F38523605A7E6545636E7A8A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4B80FFA6FDBC1ECECB98F16B /* SapFlow.app */,
+				7F36E56D974DD9B51E3C2195 /* SapFlowTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		39C5B17189C5104FA56B2929 /* SapFlowTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 063931C8554D6371A8B8561B /* Build configuration list for PBXNativeTarget "SapFlowTests" */;
+			buildPhases = (
+				05956FD56A5582B96F0EC2FA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				77C106415FEAA69F7B7627EA /* PBXTargetDependency */,
+			);
+			name = SapFlowTests;
+			packageProductDependencies = (
+			);
+			productName = SapFlowTests;
+			productReference = 7F36E56D974DD9B51E3C2195 /* SapFlowTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		ABCB2BA6A9AC2013E3D6B950 /* SapFlow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF2F2E24EC14AFB398A332A9 /* Build configuration list for PBXNativeTarget "SapFlow" */;
+			buildPhases = (
+				263D7F40181FA290D2BF7095 /* Sources */,
+				6FC564936111B15589EA5ABE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SapFlow;
+			packageProductDependencies = (
+			);
+			productName = SapFlow;
+			productReference = 4B80FFA6FDBC1ECECB98F16B /* SapFlow.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		73BAE56DA59F80B93B15578A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 0710DAF86A3597ACD5947903 /* Build configuration list for PBXProject "SapFlow" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 09FF1664429F7F03B1D3E67D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F38523605A7E6545636E7A8A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ABCB2BA6A9AC2013E3D6B950 /* SapFlow */,
+				39C5B17189C5104FA56B2929 /* SapFlowTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6FC564936111B15589EA5ABE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7F7267A0F69BD812428B68F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		05956FD56A5582B96F0EC2FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				476B92672C88CE353EAFF869 /* EngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		263D7F40181FA290D2BF7095 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0435681A9B2D1CA8CAEB2FC /* CalcError.swift in Sources */,
+				F457FCE6D1723EFDDDDA12E2 /* Canopy.swift in Sources */,
+				085D73858F50EAF383384586 /* CanopyView.swift in Sources */,
+				A972FEFA686567C7CE0D0505 /* HandbookView.swift in Sources */,
+				22D4F8EFE58ECA63E6F805A7 /* HistoryStore.swift in Sources */,
+				35CD5CBE52BE50B4D8D8F292 /* IntegratedView.swift in Sources */,
+				2D2967FFBE635B7317C87440 /* Meteorology.swift in Sources */,
+				813757056366B8A2942AB91B /* MeteorologyView.swift in Sources */,
+				D6D9AC2C336110131B3A2003 /* SapFlow.swift in Sources */,
+				0B74680A589C26E8C6FC277A /* SapFlowApp.swift in Sources */,
+				27134132EF56CEC5EC6EB44F /* SapFlowHomeView.swift in Sources */,
+				CDE61BC3723D9425BD15A023 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		77C106415FEAA69F7B7627EA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = ABCB2BA6A9AC2013E3D6B950 /* SapFlow */;
+			targetProxy = 3903D7535D85612C0545608D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3B01B9A4B4E31434490403A4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4C737353B0866FAFC16E0630 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = lab.pwr.SapFlowTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SapFlow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SapFlow";
+			};
+			name = Debug;
+		};
+		596FB1AA12D60A9D6FC140AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SapFlow/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "液流指标";
+				INFOPLIST_KEY_CFBundleName = "液流指标";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lab.pwr.SapFlow;
+				PRODUCT_NAME = SapFlow;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BE1C01C991BE7CC75CE0247B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CECE7B469019AAAA0D40F975 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = lab.pwr.SapFlowTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SapFlow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SapFlow";
+			};
+			name = Release;
+		};
+		D313F99DF02C065A0FD5BE64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SapFlow/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "液流指标";
+				INFOPLIST_KEY_CFBundleName = "液流指标";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = lab.pwr.SapFlow;
+				PRODUCT_NAME = SapFlow;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		063931C8554D6371A8B8561B /* Build configuration list for PBXNativeTarget "SapFlowTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C737353B0866FAFC16E0630 /* Debug */,
+				CECE7B469019AAAA0D40F975 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		0710DAF86A3597ACD5947903 /* Build configuration list for PBXProject "SapFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B01B9A4B4E31434490403A4 /* Debug */,
+				BE1C01C991BE7CC75CE0247B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FF2F2E24EC14AFB398A332A9 /* Build configuration list for PBXNativeTarget "SapFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				596FB1AA12D60A9D6FC140AE /* Debug */,
+				D313F99DF02C065A0FD5BE64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 73BAE56DA59F80B93B15578A /* Project object */;
+}
