@@ -1,0 +1,56 @@
+name: SapFlow
+options:
+  bundleIdPrefix: lab.pwr
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+targets:
+  SapFlow:
+    type: application
+    platform: iOS
+    sources:
+      - path: SapFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lab.pwr.SapFlow
+        PRODUCT_NAME: SapFlow
+        INFOPLIST_KEY_CFBundleDisplayName: 液流指标
+        INFOPLIST_KEY_CFBundleName: 液流指标
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        GENERATE_INFOPLIST_FILE: true
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+    info:
+      path: SapFlow/Info.plist
+      properties:
+        CFBundleDisplayName: 液流指标
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+  SapFlowTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SapFlowTests
+    dependencies:
+      - target: SapFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lab.pwr.SapFlowTests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SapFlow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SapFlow"
+        BUNDLE_LOADER: "$(TEST_HOST)"
