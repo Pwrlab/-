@@ -44,7 +44,7 @@ struct IntegratedView: View {
             .keyboardDoneToolbar()
             .navigationTitle("综合计算")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .sapTrailing) {
                     Button("示例") { fillSample() }
                 }
             }

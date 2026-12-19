@@ -16,10 +16,21 @@ xcodegen generate
 open SapFlow.xcodeproj
 ```
 
-用 Xcode 选择 iPhone 或 iPad 模拟器运行。命令行测试：
+iOS：用 Xcode 选择 iPhone 或 iPad 模拟器，运行 `SapFlow`。
+
+macOS：选择 My Mac，运行 `SapFlowMac`。安装到本机：
+
+```bash
+xcodebuild -scheme SapFlowMac -configuration Release -destination 'platform=macOS' -derivedDataPath /tmp/SapFlowMacDerived
+cp -R "/tmp/SapFlowMacDerived/Build/Products/Release/液流指标.app" "/Applications/液流指标.app"
+open "/Applications/液流指标.app"
+```
+
+命令行测试：
 
 ```bash
 xcodebuild test -scheme SapFlow -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -scheme SapFlowMac -destination 'platform=macOS'
 ```
 
 ## 公式来源

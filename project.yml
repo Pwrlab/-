@@ -10,6 +10,7 @@ settings:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
 targets:
   SapFlow:
     type: application
@@ -54,3 +55,61 @@ targets:
         GENERATE_INFOPLIST_FILE: true
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SapFlow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SapFlow"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  SapFlowMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: SapFlow
+      - path: SapFlowMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lab.pwr.SapFlow.mac
+        PRODUCT_NAME: 液流指标
+        PRODUCT_MODULE_NAME: SapFlowMac
+        INFOPLIST_KEY_CFBundleDisplayName: 液流指标
+        INFOPLIST_KEY_CFBundleName: 液流指标
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        INFOPLIST_KEY_LSMinimumSystemVersion: "14.0"
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_FILE: SapFlowMac/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+        COMBINE_HIDPI_IMAGES: true
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_ALLOWED: true
+        ENABLE_HARDENED_RUNTIME: false
+  SapFlowMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: SapFlowMacTests
+    dependencies:
+      - target: SapFlowMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lab.pwr.SapFlowMacTests
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_IDENTITY: "-"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/液流指标.app/Contents/MacOS/液流指标"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  SapFlow:
+    build:
+      targets:
+        SapFlow: all
+        SapFlowTests: [test]
+    test:
+      targets:
+        - SapFlowTests
+  SapFlowMac:
+    build:
+      targets:
+        SapFlowMac: all
+        SapFlowMacTests: [test]
+    test:
+      targets:
+        - SapFlowMacTests
